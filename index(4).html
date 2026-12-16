@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herrensalon Rekan – Barbershop in Groß-Umstadt</title>
+<meta name="description" content="Herrensalon Rekan: moderne Herrenschnitte, Fade, Bartpflege und traditionelle Rasur direkt im Zentrum von Groß-Umstadt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script>
+tailwind.config = { theme: { extend: { fontFamily: { jakarta: ['"Plus Jakarta Sans"','sans-serif'], sans: ['Inter','sans-serif'] } } } }
+</script>
+<style>
+  :root { --gold:#F59E0B; --bronze:#D97706; --bg:#09090B; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:#E7E5E4; font-family:Inter,sans-serif; overflow-x:hidden; }
+  h1,h2,h3,.logo { font-family:'Plus Jakarta Sans',sans-serif; }
+  .glow { position:fixed; border-radius:50%; filter:blur(110px); z-index:0; pointer-events:none; }
+  .glass {
+    background:rgba(255,255,255,.03);
+    -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.1);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
+  }
+  .card { transition:transform .6s cubic-bezier(.2,.7,.2,1), background .6s, border-color .6s, box-shadow .6s; }
+  .card.lit {
+    transform:translateY(-6px);
+    background:rgba(245,158,11,.07);
+    border-color:rgba(245,158,11,.45);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.2), 0 18px 50px -18px rgba(245,158,11,.4);
+  }
+  .btn { display:inline-flex; align-items:center; gap:.4rem; border-radius:9999px; padding:.65rem 1.25rem; font-size:.875rem; font-weight:500; transition:all .3s; white-space:nowrap; }
+  .btn-main { background:linear-gradient(180deg,#FBBF24,#D97706); color:#1a1205; box-shadow:inset 0 1px 0 rgba(255,255,255,.5); }
+  .btn-main:hover { filter:brightness(1.1); transform:translateY(-1px); }
+  .btn-ghost { border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.04); color:#F5F5F4; }
+  .btn-ghost:hover { background:rgba(255,255,255,.1); }
+  a:focus-visible, button:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+  .icon { width:20px; height:20px; stroke-width:1.4; color:var(--gold); }
+
+  /* Scroll line + scissors */
+  #track { position:fixed; top:0; bottom:0; left:34px; width:1px; z-index:5; pointer-events:none;
+    background:linear-gradient(180deg,transparent,rgba(245,158,11,.55) 20%,rgba(245,158,11,.55) 80%,transparent);
+    box-shadow:0 0 14px rgba(245,158,11,.5); }
+  #scissors { position:fixed; left:34px; top:0; width:56px; height:112px; margin-left:-28px; z-index:6; pointer-events:none;
+    filter:drop-shadow(0 0 10px rgba(245,158,11,.45)); will-change:transform; }
+  #scissors svg { width:100%; height:100%; overflow:visible; }
+  @media (min-width:768px){ main, header > div, footer > div { } .pad { padding-left:3.5rem; } }
+  @media (max-width:767px){
+    #track { left:auto; right:10px; opacity:.4; }
+    #scissors { left:auto; right:10px; margin-left:0; margin-right:-28px; transform-origin:center; opacity:.4; width:40px; height:80px; margin-right:-20px; }
+  }
+  dialog { background:rgba(18,18,20,.82); color:#E7E5E4; max-width:32rem; width:calc(100% - 2rem); border-radius:1.5rem; padding:0; }
+  dialog::backdrop { background:rgba(0,0,0,.6); backdrop-filter:blur(6px); }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .card{transition:none} }
+</style>
+</head>
+<body class="antialiased">
+<div class="glow" style="width:520px;height:520px;top:-140px;right:-120px;background:rgba(217,119,6,.28)"></div>
+<div class="glow" style="width:480px;height:480px;top:55%;left:-200px;background:rgba(82,82,91,.28)"></div>
+<div class="glow" style="width:420px;height:420px;bottom:-120px;right:10%;background:rgba(245,158,11,.14)"></div>
+
+<div id="track" aria-hidden="true"></div>
+<div id="scissors" aria-hidden="true">
+  <svg viewBox="0 0 60 120">
+    <defs>
+      <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#F5F5F4"/><stop offset=".55" stop-color="#A8A29E"/><stop offset="1" stop-color="#57534E"/>
+      </linearGradient>
+    </defs>
+    <g id="bladeA">
+      <polygon points="30,40 25,38 29.5,116" fill="url(#steel)"/>
+      <line x1="30" y1="40" x2="22" y2="22" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round"/>
+      <ellipse cx="19" cy="12" rx="7" ry="10" fill="none" stroke="#F59E0B" stroke-width="2.4"/>
+    </g>
+    <g id="bladeB">
+      <polygon points="30,40 35,38 30.5,116" fill="url(#steel)"/>
+      <line x1="30" y1="40" x2="38" y2="22" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round"/>
+      <ellipse cx="41" cy="12" rx="7" ry="10" fill="none" stroke="#F59E0B" stroke-width="2.4"/>
+    </g>
+    <circle cx="30" cy="40" r="3.2" fill="#F59E0B"/>
+  </svg>
+</div>
+
+<!-- Header -->
+<header class="fixed top-4 inset-x-0 z-40 px-4">
+  <div class="glass mx-auto max-w-5xl rounded-full flex items-center justify-between pl-6 pr-2 py-2">
+    <a href="#top" class="logo text-xs sm:text-sm font-semibold tracking-[.22em] text-stone-100">HERRENSALON REKAN</a>
+    <nav class="hidden md:flex items-center gap-7 text-sm text-stone-400">
+      <a href="#leistungen" class="hover:text-white transition">Leistungen</a>
+      <a href="#galerie" class="hover:text-white transition">Galerie &amp; Style</a>
+      <a href="#kontakt" class="hover:text-white transition">Zeiten</a>
+      <a href="#kontakt" class="hover:text-white transition">Kontakt</a>
+    </nav>
+    <a href="tel:+4960789388030" class="btn btn-main">Jetzt anrufen ↗</a>
+  </div>
+</header>
+
+<main id="top" class="relative z-10 mx-auto max-w-6xl px-5 sm:px-8 pad">
+
+  <!-- Hero -->
+  <section class="min-h-screen flex flex-col justify-center pt-32 pb-20">
+    <span class="glass self-start rounded-full px-4 py-1.5 text-xs text-stone-300 mb-8"><span class="text-amber-400">★</span> 4,5 Bewertungen • Direkt im Herzen von Groß-Umstadt</span>
+    <h1 class="text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-7xl font-semibold tracking-tight max-w-4xl text-stone-50">
+      Präzise Cuts.<br>Traditionelle Pflege.<br><span class="text-stone-400">Ihr Barbershop in Groß-Umstadt.</span>
+    </h1>
+    <p class="mt-8 max-w-xl text-base sm:text-lg text-stone-400 font-light leading-relaxed">
+      Moderne Herrenschnitte, gepflegte Bärte und ein schneller Service ohne lange Wartezeit – von Meisterhand, mitten in der Stadt.
+    </p>
+    <div class="mt-10 flex flex-wrap gap-3">
+      <a href="tel:+4960789388030" class="btn btn-main">06078 9388030 anrufen ↗</a>
+      <a href="https://instagram.com/herrensalon_rekan" target="_blank" rel="noopener" class="btn btn-ghost">Instagram ansehen</a>
+    </div>
+    <p class="mt-14 text-xs text-stone-500">Scrollen Sie – die Schere schneidet mit.</p>
+  </section>
+
+  <!-- Leistungen -->
+  <section id="leistungen" class="py-20 scroll-mt-24">
+    <h2 class="text-3xl sm:text-5xl font-semibold tracking-tight text-stone-50">Unsere Leistungen</h2>
+    <p class="mt-4 text-stone-400 font-light max-w-lg">Handwerk, das man sieht. Sechs Dinge, die wir jeden Tag mit Sorgfalt tun.</p>
+    <div class="mt-12 grid gap-4 md:grid-cols-6 auto-rows-fr">
+      <article class="card glass rounded-3xl p-7 md:col-span-4">
+        <i data-lucide="scissors" class="icon"></i>
+        <h3 class="mt-5 text-xl font-semibold text-stone-50">Moderner Haarschnitt &amp; Fade</h3>
+        <p class="mt-2 text-sm text-stone-400 font-light leading-relaxed max-w-md">Vom Klassiker über den Undercut bis zum fließenden Fade – die Seiten gehen sauber auf Null.</p>
+      </article>
+      <article class="card glass rounded-3xl p-7 md:col-span-2">
+        <i data-lucide="user" class="icon"></i>
+        <h3 class="mt-5 text-xl font-semibold text-stone-50">Bartpflege &amp; Konturen</h3>
+        <p class="mt-2 text-sm text-stone-400 font-light leading-relaxed">Bart in Form gebracht, Konturen scharf mit dem Rasiermesser gezogen.</p>
+      </article>
+      <article class="card glass rounded-3xl p-7 md:col-span-2">
+        <i data-lucide="flame" class="icon"></i>
+        <h3 class="mt-5 text-xl font-semibold text-stone-50">Traditionelle Flammentechnik</h3>
+        <p class="mt-2 text-sm text-stone-400 font-light leading-relaxed">Härchen an den Ohren werden klassisch und präzise mit Feuer entfernt.</p>
+      </article>
+      <article class="card glass rounded-3xl p-7 md:col-span-2">
+        <i data-lucide="sparkles" class="icon"></i>
+        <h3 class="mt-5 text-xl font-semibold text-stone-50">Gesichtswachs &amp; Pflege</h3>
+        <p class="mt-2 text-sm text-stone-400 font-light leading-relaxed">Gründliche Reinigung und Entfernung störender Härchen mit Wachs.</p>
+      </article>
+      <article class="card glass rounded-3xl p-7 md:col-span-2">
+        <i data-lucide="baby" class="icon"></i>
+        <h3 class="mt-5 text-xl font-semibold text-stone-50">Kinderhaarschnitt</h3>
+        <p class="mt-2 text-sm text-stone-400 font-light leading-relaxed">Saubere, geduldig geschnittene Frisuren für die Kleinen.</p>
+      </article>
+      <article class="card glass rounded-3xl p-7 md:col-span-6">
+        <i data-lucide="wind" class="icon"></i>
+        <h3 class="mt-5 text-xl font-semibold text-stone-50">Styling &amp; Finish</h3>
+        <p class="mt-2 text-sm text-stone-400 font-light leading-relaxed max-w-md">Zum Schluss die Frisur mit professionellen Produkten in Form gebracht – bereit für den Tag.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Vorteile -->
+  <section id="galerie" class="py-20 scroll-mt-24">
+    <h2 class="text-3xl sm:text-5xl font-semibold tracking-tight text-stone-50">Warum Herrensalon Rekan</h2>
+    <div class="mt-12 grid gap-4 md:grid-cols-3">
+      <article class="card glass rounded-3xl p-7">
+        <i data-lucide="map-pin" class="icon"></i>
+        <h3 class="mt-5 text-lg font-semibold text-stone-50">Top Lage im Zentrum</h3>
+        <p class="mt-2 text-sm text-stone-400 font-light leading-relaxed">Direkt gegenüber der Sparkasse und dem Eiscafé Tivoli, nur 160 m vom Bahnhof Groß-Umstadt Mitte.</p>
+      </article>
+      <article class="card glass rounded-3xl p-7">
+        <i data-lucide="clock" class="icon"></i>
+        <h3 class="mt-5 text-lg font-semibold text-stone-50">Kurze Wartezeiten</h3>
+        <p class="mt-2 text-sm text-stone-400 font-light leading-relaxed">Schneller Service und ein sicheres Handwerk – Sie sind bald wieder unterwegs.</p>
+      </article>
+      <article class="card glass rounded-3xl p-7">
+        <i data-lucide="badge-euro" class="icon"></i>
+        <h3 class="mt-5 text-lg font-semibold text-stone-50">Faire Preise &amp; Qualität</h3>
+        <p class="mt-2 text-sm text-stone-400 font-light leading-relaxed">Ein sehr gutes Verhältnis von Preis und Leistung – bewertet mit 4,5 ★ bei über 145 Rezensionen.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Kontakt -->
+  <section id="kontakt" class="py-20 scroll-mt-24">
+    <h2 class="text-3xl sm:text-5xl font-semibold tracking-tight text-stone-50">Kontakt &amp; Öffnungszeiten</h2>
+    <div class="mt-12 grid gap-4 lg:grid-cols-2">
+      <div class="card glass rounded-3xl p-7 sm:p-9 flex flex-col">
+        <div class="flex gap-4">
+          <i data-lucide="map-pin" class="icon shrink-0 mt-1"></i>
+          <address class="not-italic text-stone-300 leading-relaxed">Carlo-Mierendorff-Straße 19<br>64823 Groß-Umstadt<span class="block text-sm text-stone-500 mt-1">gegenüber der Sparkasse &amp; Eiscafé Tivoli</span></address>
+        </div>
+        <div class="flex gap-4 mt-7">
+          <i data-lucide="clock" class="icon shrink-0 mt-1"></i>
+          <dl class="text-stone-300 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1">
+            <dt class="text-stone-500">Montag – Freitag</dt><dd>10:00 – 18:30 Uhr</dd>
+            <dt class="text-stone-500">Samstag</dt><dd>09:00 – 16:00 Uhr</dd>
+          </dl>
+        </div>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a href="tel:+4960789388030" class="btn btn-main">+49 6078 9388030 ↗</a>
+          <a href="https://instagram.com/herrensalon_rekan" target="_blank" rel="noopener" class="btn btn-ghost"><i data-lucide="instagram" class="icon" style="width:16px;height:16px"></i> @herrensalon_rekan</a>
+          <a href="https://www.facebook.com/HerrensalonRekan" target="_blank" rel="noopener" class="btn btn-ghost"><i data-lucide="facebook" class="icon" style="width:16px;height:16px"></i> HerrensalonRekan</a>
+        </div>
+      </div>
+      <div class="card glass rounded-3xl p-2 min-h-[22rem] overflow-hidden">
+        <iframe title="Karte: Herrensalon Rekan, Groß-Umstadt" class="w-full h-full min-h-[21rem] rounded-[1.25rem]" style="border:0;filter:grayscale(.6) invert(.92) contrast(.9)" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Carlo-Mierendorff-Stra%C3%9Fe+19,+64823+Gro%C3%9F-Umstadt&hl=de&output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="relative z-10 mx-auto max-w-6xl px-5 sm:px-8 pad pb-10">
+  <div class="border-t border-white/10 pt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-stone-500">
+    <span>© Herrensalon Rekan Groß-Umstadt</span>
+    <span class="flex gap-5">
+      <button data-open="imp" class="hover:text-stone-200 transition">Impressum</button>
+      <button data-open="dat" class="hover:text-stone-200 transition">Datenschutz</button>
+    </span>
+  </div>
+</footer>
+
+<dialog id="imp" class="glass m-auto">
+  <div class="p-7 sm:p-9 text-sm text-stone-300 leading-relaxed">
+    <h2 class="text-xl font-semibold text-stone-50 mb-4">Impressum</h2>
+    <p><strong class="text-stone-100">Herrensalon Rekan</strong><br>Inhaber: Rekan Jabar Baban<br>Carlo-Mierendorff-Straße 19<br>64823 Groß-Umstadt</p>
+    <p class="mt-3">Telefon: +49 6078 9388030</p>
+    <p class="mt-3 text-amber-400">[Platzhalter: E-Mail &amp; Steuernummer hier ergänzen]</p>
+    <button class="btn btn-ghost mt-6" data-close>Schließen</button>
+  </div>
+</dialog>
+<dialog id="dat" class="glass m-auto">
+  <div class="p-7 sm:p-9 text-sm text-stone-300 leading-relaxed">
+    <h2 class="text-xl font-semibold text-stone-50 mb-4">Datenschutz</h2>
+    <p>Verantwortlich: Herrensalon Rekan, Inhaber Rekan Jabar Baban, Carlo-Mierendorff-Straße 19, 64823 Groß-Umstadt, Tel. +49 6078 9388030.</p>
+    <p class="mt-3">Diese Seite speichert selbst keine personenbezogenen Daten. Beim Laden externer Inhalte (Google Fonts, Google Maps) wird Ihre IP-Adresse an die jeweiligen Anbieter übertragen. Bei Kontakt per Telefon verarbeiten wir Ihre Angaben nur zur Terminabsprache.</p>
+    <p class="mt-3 text-amber-400">[Platzhalter: vollständige Datenschutzerklärung &amp; E-Mail hier ergänzen]</p>
+    <button class="btn btn-ghost mt-6" data-close>Schließen</button>
+  </div>
+</dialog>
+
+<script>
+  lucide.createIcons();
+
+  // Modals
+  document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.open).showModal()));
+  document.querySelectorAll('dialog').forEach(d => {
+    d.addEventListener('click', e => { if (e.target === d || e.target.hasAttribute('data-close')) d.close(); });
+  });
+
+  // Scroll-driven scissors
+  const sc = document.getElementById('scissors');
+  const bA = document.getElementById('bladeA');
+  const bB = document.getElementById('bladeB');
+  const cards = [...document.querySelectorAll('.card')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let ticking = false;
+
+  function update() {
+    ticking = false;
+    const y = window.scrollY, vh = window.innerHeight;
+    const max = Math.max(1, document.documentElement.scrollHeight - vh);
+    const p = Math.min(1, y / max);
+    const small = innerWidth < 768;
+    const h = small ? 80 : 112;
+    const top = 70 + p * (vh - 70 - h - 30);
+    sc.style.transform = `translateY(${top}px)`;
+
+    const open = still ? 8 : 2 + 15 * (0.5 + 0.5 * Math.sin(y / 55));
+    bA.setAttribute('transform', `rotate(${open} 30 40)`);
+    bB.setAttribute('transform', `rotate(${-open} 30 40)`);
+
+    // Scissors head sits at ~55% of its height; light the cards it passes
+    const cy = top + h * 0.55;
+    cards.forEach(c => {
+      const r = c.getBoundingClientRect();
+      c.classList.toggle('lit', cy >= r.top - 20 && cy <= r.bottom + 20);
+    });
+  }
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', req, { passive: true });
+  addEventListener('resize', req);
+  update();
+</script>
+</body>
+</html>
